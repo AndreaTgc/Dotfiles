@@ -1,16 +1,19 @@
 #!/bin/bash
-# Runs for each space item. $NAME is e.g. "space.3".
+CONFIG_DIR="${CONFIG_DIR:-$HOME/.config/sketchybar}"
+source "$CONFIG_DIR/colors.sh"
 
-# Aerospace is currently not in the usual bin directories
-# so we gotta declare this variable
-# Since sketchybar is started with a plist, even if this
-# directory is in the path it's not going to see it
-AEROSPACE="/Users/andreacolombo/Binaries/aerospace/bin/aerospace"
-index=${NAME#space.}
-focused=$($AEROSPACE list-workspaces --focused)
+SID="${1:-${NAME#space.}}"
+FOCUSED="${FOCUSED_WORKSPACE:-$(aerospace list-workspaces --focused)}"
 
-if [ "$focused" = "$index" ]; then
-  sketchybar --set "$NAME" icon="●" icon.highlight=on
+if [ "$SID" = "$FOCUSED" ]; then
+  # Active: orange square with dark number
+  sketchybar --set "$NAME" background.drawing=on icon.color=$BG
 else
-  sketchybar --set "$NAME" icon="○" icon.highlight=off
+  # Inactive: no background, bright number if it has windows, dim if empty
+  if aerospace list-workspaces --monitor all --empty no | grep -qx "$SID"; then
+    COLOR=$FG
+  else
+    COLOR=$DIM
+  fi
+  sketchybar --set "$NAME" background.drawing=off icon.color=$COLOR
 fi

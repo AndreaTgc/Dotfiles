@@ -12,8 +12,7 @@ zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 setopt CORRECT # Suggest fixes for typos
 
-# Prompt
-PROMPT="%~ # "
+PROMPT='%F{#9a7ee0}%1~%f %(?.%F{#f0a35e}.%F{#e8707a})λ%f '
 
 # Command aliasing
 alias ..='cd ..'
@@ -21,10 +20,4 @@ alias l="eza -l"
 
 # Misc variables
 export EDITOR=nvim
-
-# Additional installed binaries (that aren't available with package managers)
-# are added in the Binaries directory in the root. Here we just add some of
-# them to the path
-export PATH="$HOME/Binaries/gnat/bin/:$PATH"
-export PATH="$HOME/Binaries/gprbuild/bin/:$PATH"
 export PATH="$HOME/.local/bin:$PATH"

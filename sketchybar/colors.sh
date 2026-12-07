@@ -1,8 +1,11 @@
-# Shared color palette that is used by sketchybar and the plugins
-# for generating the bar and items
-
-BG=0xff121212
-BG_ALT=0xff1c1c1c
-FG=0xfff2f2f2
-DIM=0xff8a8a8a
-ACCENT=0xffff8a2b
+BG=0xff16141d
+BG_ALT=0xff1f1c2a
+BORDER=0xff2e2a3d
+FG=0xffd9d4e3
+DIM=0xff857f99
+ACCENT=0xfff0a35e
+ORANGE=0xfff0a35e
+GREEN=0xff9ccf7e
+VIOLET=0xff9a7ee0
+RED=0xffe8707a
+BAR_BG=0xf216141d

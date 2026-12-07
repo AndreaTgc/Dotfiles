@@ -1,42 +1,31 @@
-# Gruber Darker (modified) theme for Alacritty
-
-[window]
-decorations = "None"
-
 [colors.primary]
-background = '#121212'
-foreground = '#F2F2F2'
+background = "#16141d"
+foreground = "#d9d4e3"
+
+[colors.selection]
+text = "CellForeground"
+background = "#2e2a3d"
 
 [colors.cursor]
-text = '#121212'
-cursor = '#FF8A2B'
+text   = "#16141d"
+cursor = "#f0a35e"
 
 [colors.normal]
-black   = '#121212'
-red     = '#F43841'
-green   = '#73D936'
-yellow  = '#FFDD33'
-blue    = '#96A6C8'
-magenta = '#9E95C7'
-cyan    = '#95A99F'
-white   = '#E4E4E4'
+black   = "#1f1c2a"
+red     = "#e8707a"
+green   = "#9ccf7e"
+yellow  = "#f0a35e"
+blue    = "#7e8fe0"
+magenta = "#9a7ee0"
+cyan    = "#6cc7b8"
+white   = "#d9d4e3"
 
 [colors.bright]
-black   = '#8A8A8A'
-red     = '#FF6A5F'
-green   = '#8FE84C'
-yellow  = '#FFE866'
-blue    = '#B3C2E0'
-magenta = '#B8AFDD'
-cyan    = '#B0C4B8'
-white   = '#F2F2F2'
-
-[colors.dim]
-black   = '#5C5C5C'
-red     = '#B02B32'
-green   = '#548F28'
-yellow  = '#C2A528'
-blue    = '#6E7C9A'
-magenta = '#756E96'
-cyan    = '#6E7D76'
-white   = '#A8A8A8'
+black   = "#4a4560"
+red     = "#f08a93"
+green   = "#b3de98"
+yellow  = "#f5bd85"
+blue    = "#9aa8ee"
+magenta = "#b79cf0"
+cyan    = "#8fdccf"
+white   = "#efeaf7"

@@ -42,6 +42,11 @@ pkg cmake
 pkg uv
 pkg lua-language-server
 
+# dev libraries
+pkg SDL3
+pkg SDL3_ttf
+pkg raylib
+
 # Note: these are not meant to be platform specific
 # but there are some naming inconsistencies between
 # systems. so they end up here
@@ -117,13 +122,12 @@ pkg:macos sketchybar
 # locations on the system                        #
 ##################################################
 
-link zsh/zprofile ~/.zprofile
-link zsh/zshrc ~/.zshrc
 link nvim ~/.config/nvim
 link alacritty ~/.config/alacritty
 link tmux/tmux.conf ~/.tmux.conf
+link zsh/zprofile ~/.zprofile
+link zsh/zshrc ~/.zshrc
 link:macos sketchybar ~/.config/sketchybar
-link:macos mac_plists/local.sketchybar.plist ~/Library/LaunchAgents/local.sketchybar.plist
 link:macos aerospace/aerospace.toml ~/.aerospace.toml
 link:arch sway ~/.config/sway
 link:arch waybar ~/.config/waybar

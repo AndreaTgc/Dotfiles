@@ -1,0 +1,10 @@
+ICON_CPU=$'\xef\x8b\x9b'         # U+F2DB microchip
+ICON_MEM=$'\xef\x88\xb3'         # U+F233 server
+ICON_WIFI=$'\xef\x87\xab'        # U+F1EB wifi
+ICON_BAT_FULL=$'\xef\x89\x80'    # U+F240
+ICON_BAT_3Q=$'\xef\x89\x81'      # U+F241
+ICON_BAT_HALF=$'\xef\x89\x82'    # U+F242
+ICON_BAT_1Q=$'\xef\x89\x83'      # U+F243
+ICON_BAT_EMPTY=$'\xef\x89\x84'   # U+F244
+ICON_BOLT=$'\xef\x83\xa7'        # U+F0E7 charging
+ICON_CLOCK=$'\xef\x80\x97'       # U+F017

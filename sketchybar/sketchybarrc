@@ -1,117 +1,113 @@
 #!/bin/bash
 
-source "$HOME/.config/sketchybar/colors.sh"
-FONT="IosevkaTerm Nerd Font"
-PLUGINS="$HOME/.config/sketchybar/plugins"
-
-##
-# Default bar position and padding
-##
+CONFIG_DIR="$HOME/.config/sketchybar"
+PLUGIN_DIR="$CONFIG_DIR/plugins"
+source "$CONFIG_DIR/colors.sh"
+source "$CONFIG_DIR/icons.sh"
+ICON_FONT="IosevkaTerm Nerd Font Mono:Bold"
+TEXT_FONT="IosevkaTerm Nerd Font Mono:Bold"
 
 sketchybar --bar \
-  position=top height=30 \
-  color=$BG \
-  padding_left=8 padding_right=8 \
-  shadow=off
-
-##
-# Default values for all items if not overridden
-##
+  position=top height=28 margin=10 y_offset=6 \
+  color=$TRANSPARENT border_width=0 shadow=off \
+  padding_left=0 padding_right=0
 
 sketchybar --default \
-  icon.font="$FONT:Regular:13.0" \
-  icon.color=$FG \
-  icon.highlight_color=$ACCENT \
-  label.font="$FONT:Bold:13.0" \
-  label.color=$FG \
-  padding_left=4 padding_right=4 \
-  icon.padding_left=8 icon.padding_right=4 \
-  label.padding_left=4 label.padding_right=8 \
-  background.color=$BG_ALT \
-  background.border_color=$ACCENT \
-  background.border_width=1 \
-  background.corner_radius=4 \
-  background.height=22
+  updates=when_shown \
+  icon.font="$ICON_FONT:20.0" icon.color=$DIM \
+  label.font="$TEXT_FONT:15.0" label.color=$FG \
+  icon.padding_left=0 icon.padding_right=5 \
+  label.padding_left=0 label.padding_right=0 \
+  padding_left=3 padding_right=3 \
+  background.drawing=off
 
 ##
-# Display the name of the current app
+# Left Part
 ##
 
-sketchybar --add item front_app left \
+sketchybar --add event aerospace_workspace_change
+for sid in 1 2 3 4 5; do
+  sketchybar --add item space.$sid left \
+    --subscribe space.$sid aerospace_workspace_change \
+    --set space.$sid \
+      icon=$sid icon.font="$TEXT_FONT:12.0" \
+      icon.width=20 icon.align=center \
+      icon.padding_left=0 icon.padding_right=0 \
+      label.drawing=off \
+      padding_left=1 padding_right=1 \
+      background.color=$ORANGE background.height=20 \
+      background.corner_radius=2 background.drawing=off \
+      script="$PLUGIN_DIR/space.sh $sid" \
+      click_script="aerospace workspace $sid"
+done
+sketchybar --set space.1 padding_left=5 --set space.5 padding_right=5
+
+sketchybar --add bracket island_left '/space\..*/' \
+  --set island_left \
+    background.color=$BG background.border_color=$BORDER \
+    background.border_width=1 background.corner_radius=3 \
+    background.height=28 background.drawing=on
+
+##
+# Middle part
+##
+
+sketchybar --add item front_app center \
   --set front_app \
-     icon.drawing=off \
-     label.color=$FG \
-     script="sh $PLUGINS/front_app.sh" \
+    icon.color=$ORANGE \
+    icon.padding_left=10 icon.padding_right=6 label.padding_right=12 \
+    script="$PLUGIN_DIR/front_app.sh" \
+    click_script="$PLUGIN_DIR/choose_app.sh" \
   --subscribe front_app front_app_switched
 
-##
-# Display current active space with aerospace
-# Each space is an item that can either be full or empty 
-##
-
-# Declare the custom event before anything subscribes to it
-sketchybar --add event aerospace_workspace_change
-SPACES=5
-AEROSPACE="/Users/andreacolombo/Binaries/aerospace/bin/aerospace"
-for i in $(seq 1 $SPACES); do
-  sketchybar --add item space.$i center \
-    --set space.$i \
-      icon="○" \
-      icon.padding_left=4 \
-      icon.padding_right=4 \
-      label.drawing=off \
-      background.border_color=$BG \
-      background.color=$BG \
-      script="sh $PLUGINS/space.sh" \
-      click_script="$AEROSPACE workspace $i" \
-    --subscribe space.$i aerospace_workspace_change
-done
+sketchybar --add bracket island_center front_app \
+  --set island_center \
+    background.color=$BG background.border_color=$BORDER \
+    background.border_width=1 background.corner_radius=3 \
+    background.height=28 background.drawing=on
 
 ##
-# Display connected wifi (or disconnected) 
+# Right part (items are added right to left)
 ##
 
-sketchybar --add item wifi right \
-  --set wifi \
-    icon="" \
-    update_freq=30 \
-    script="sh $PLUGINS/wifi.sh"
+sketchybar --add item clock right \
+  --set clock update_freq=20 padding_right=10 \
+    script="$PLUGIN_DIR/clock.sh"
 
-##
-# Display battery state
-##
+sketchybar --add item date right \
+  --set date icon="$ICON_CLOCK" icon.color=$DIM label.color=$DIM
+
+sketchybar --add item sep3 right \
+  --set sep3 icon="│" icon.color=$BORDER icon.padding_right=0 \
+    icon.font="$ICON_FONT:14.0" label.drawing=off
 
 sketchybar --add item battery right \
-  --set battery \
-    icon="󱊣" \
-    icon.color=$DIM \
-    label.color=$FG \
-    update_freq=1 \
-    script="sh $PLUGINS/battery.sh"
+  --set battery update_freq=120 label.width=30 \
+    script="$PLUGIN_DIR/battery.sh" \
+  --subscribe battery power_source_change system_woke
 
-##
-# Display clock with minutes precision
-##
+sketchybar --add item sep2 right \
+  --set sep2 icon="│" icon.color=$BORDER icon.padding_right=0 \
+    icon.font="$ICON_FONT:14.0" label.drawing=off
 
-sketchybar --add item time right \
-  --set time \
-    icon="󱑈" \
-    icon.color=$DIM \
-    label.color=$FG \
-    update_freq=60 \
-    script="sh $PLUGINS/clock.sh"
+sketchybar --add item wifi right \
+  --set wifi icon="$ICON_WIFI" icon.color=$GREEN icon.padding_right=2 \
+    label.drawing=off update_freq=60 \
+    script="$PLUGIN_DIR/wifi.sh" \
+  --subscribe wifi wifi_change system_woke
 
-##
-# Show current CPU load
-##
+sketchybar --add item sep1 right \
+  --set sep1 icon="│" icon.color=$BORDER icon.padding_right=0 \
+    icon.font="$ICON_FONT:14.0" label.drawing=off
 
 sketchybar --add item cpu right \
-  --set cpu \
-    icon="CPU: " \
-    update_freq=10 \
-    script="sh $PLUGINS/cpu.sh"
+  --set cpu icon="$ICON_CPU" icon.color=$VIOLET label.width=30 \
+    update_freq=10 padding_left=10 script="$PLUGIN_DIR/cpu.sh"
+
+sketchybar --add bracket island_right cpu sep1 wifi sep2 battery sep3 date clock \
+  --set island_right \
+    background.color=$BG background.border_color=$BORDER \
+    background.border_width=1 background.corner_radius=3 \
+    background.height=28 background.drawing=on
 
 sketchybar --update
-
-# Draw the correct state once at load
-sketchybar --trigger aerospace_workspace_change
